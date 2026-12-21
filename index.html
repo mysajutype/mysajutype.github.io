@@ -70,6 +70,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid #eae3d3;font-size:1
 <div><dt>팩폭 한 줄</dt><dd id="sfact"></dd></div>
 <div><dt>궁금한 것</dt><dd id="stopic"></dd></div>
 </dl>
+<button id="dl" style="display:block;margin:0 auto 14px;background:none;border:1px solid #33302a;border-radius:999px;padding:12px 28px;font:inherit;font-size:14px;letter-spacing:.08em;cursor:pointer">캐릭터 소장하기</button>
 <a id="kakao" href="http://pf.kakao.com/_fQDDX/chat">카카오채널에서 자세한 리포트 보기</a>
 </section>
 <footer>입력한 정보는 이 페이지 안에서만 계산되며 저장되지 않습니다.<br>밤 11시 이후 출생은 다음 날을 기준으로 계산합니다.<br><br>© 사주타입</footer>
@@ -97,6 +98,8 @@ document.getElementById("go").onclick=()=>{
  const stem=STEMS[((diff%10)+10)%10];
  document.getElementById("swatch").style.background=COLOR[stem];
  document.querySelector("#charF img").src=CHARS[stem+"_f"];document.querySelector("#charM img").src=CHARS[stem+"_m"];document.querySelectorAll(".char img").forEach(i=>i.style.borderColor=FRAME[stem]);
+const dl=document.getElementById("dl");dl.textContent=stem+" "+(gender==="여"?"여자":"남자")+" 캐릭터 소장하기";
+dl.onclick=()=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=img.width;c.height=img.height;c.getContext("2d").drawImage(img,0,0);const a=document.createElement("a");a.download="사주타입_"+stem+"_"+(gender==="여"?"여자":"남자")+".png";a.href=c.toDataURL("image/png");a.click();};img.src=CHARS[stem+"_"+(gender==="여"?"f":"m")];};
  document.getElementById("charF").classList.toggle("me",gender==="여");
  document.getElementById("charM").classList.toggle("me",gender==="남");
  document.getElementById("capF").textContent=stem+" 여자";
