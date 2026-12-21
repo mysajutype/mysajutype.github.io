@@ -27,7 +27,7 @@ input:focus,select:focus{border-bottom-color:#33302a}
 #result{display:none;padding-top:56px;animation:fade 1.1s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}}
 .swatch{min-height:300px;border-radius:18px;margin-bottom:30px;transition:background 1s;display:flex;align-items:flex-end;justify-content:center;gap:34px;padding-bottom:26px}
-.char{text-align:center;opacity:.45;transition:.5s}.char.me{opacity:1;transform:translateY(-6px)}.char img{height:250px;width:auto;border-radius:12px;display:block}
+.char{text-align:center;opacity:.45;transition:.5s}.char.me{opacity:1;transform:translateY(-6px)}.char img{height:250px;width:auto;border-radius:6px;display:block;background:#fff;padding:8px;border:2px solid #ccc;outline:1px solid #eae3d3;outline-offset:5px;box-shadow:0 10px 24px rgba(51,48,42,.12)}
 .char .cap{font-size:12px;font-weight:700;color:#7d7466;margin-top:8px}
 .rlabel{font-size:11px;letter-spacing:.32em;color:#b0a58e;text-transform:uppercase}
 .rtype{font-size:46px;font-weight:300;letter-spacing:-.02em;margin:12px 0 4px}.rtype b{font-weight:700}
@@ -79,6 +79,7 @@ const CHARS={"갑목_m": "data:image/webp;base64,UklGRoYvAABXRUJQVlA4IHovAACQ9wC
 const STEMS=["갑목","을목","병화","정화","무토","기토","경금","신금","임수","계수"];
 const NICK={"갑목":"큰 나무","을목":"덩굴","병화":"태양","정화":"촛불","무토":"산","기토":"논밭","경금":"원석","신금":"보석","임수":"바다","계수":"이슬"};
 const COLOR={"갑목":"#dcecc9","을목":"#e8f3d5","병화":"#ffdcc9","정화":"#ffeec9","무토":"#ecdfca","기토":"#f4ead2","경금":"#e4e6ea","신금":"#efe6f6","임수":"#d3e2f6","계수":"#e0f0fa"};
+const FRAME={"갑목":"#4E7A4E","을목":"#9CC184","병화":"#F0A868","정화":"#E9B949","무토":"#9A7B5F","기토":"#C9B18C","경금":"#8E939B","신금":"#B79FE0","임수":"#5B84C4","계수":"#8FC3E8"};
 const FACT={"갑목":"한번 정하면 끝까지 가는데, 그 고집 때문에 본인만 손해 보는 날이 많죠.","을목":"다 맞춰주는 것 같지만 속으로는 이미 계산 다 끝나 있어요.","병화":"좋아하면 티가 다 나서, 숨기는 연애는 체질에 안 맞아요.","정화":"조용해 보여도 한번 마음 주면 오래 가요. 대신 서운함도 오래 가요.","무토":"급할 게 없어 보여도, 정작 본인 일은 제일 뒤로 미루죠.","기토":"남 챙기는 건 프로인데 정작 본인 밥은 대충 때우죠.","경금":"말이 직설적이라 상처 주고도 본인은 몰라요. 악의는 없어요.","신금":"자존심이 세서 먼저 연락하는 건 지는 거라고 생각하죠.","임수":"속을 안 보여줘서 상대는 답답한데, 본인은 그게 편하죠.","계수":"괜찮다고 말하지만 사실 하나도 안 괜찮은 날이 많죠."};
 let gender="여",cal="solar";
 for(const id of ["gender","cal"])document.querySelectorAll("#"+id+" button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#"+id+" button").forEach(x=>x.classList.remove("on"));b.classList.add("on");if(id==="gender")gender=b.dataset.v;else cal=b.dataset.v;});
@@ -95,7 +96,7 @@ document.getElementById("go").onclick=()=>{
  const diff=Math.round((date-Date.UTC(2024,0,1))/86400000);
  const stem=STEMS[((diff%10)+10)%10];
  document.getElementById("swatch").style.background=COLOR[stem];
- document.querySelector("#charF img").src=CHARS[stem+"_f"];document.querySelector("#charM img").src=CHARS[stem+"_m"];
+ document.querySelector("#charF img").src=CHARS[stem+"_f"];document.querySelector("#charM img").src=CHARS[stem+"_m"];document.querySelectorAll(".char img").forEach(i=>i.style.borderColor=FRAME[stem]);
  document.getElementById("charF").classList.toggle("me",gender==="여");
  document.getElementById("charM").classList.toggle("me",gender==="남");
  document.getElementById("capF").textContent=stem+" 여자";
