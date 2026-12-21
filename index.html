@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only">
+<title>사주타입 — 내 사주 타입 찾기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box}:root{color-scheme:light only}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;margin:0;background:#fdfcf8;color:#33302a;-webkit-font-smoothing:antialiased}
+main{max-width:520px;margin:0 auto;padding:44px 28px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:18px;border-bottom:1px solid #eae3d3}
+.logo{font-size:17px;font-weight:700;letter-spacing:.35em}
+header .en{font-size:10.5px;letter-spacing:.28em;color:#b0a58e;text-transform:uppercase}
+.hero{padding:52px 0 8px}
+.eyebrow{font-size:11px;letter-spacing:.32em;color:#b0a58e;text-transform:uppercase;margin-bottom:20px}
+h1{word-break:keep-all;font-size:34px;font-weight:300;line-height:1.32;letter-spacing:-.02em;margin:0}
+h1 b{font-weight:700}
+.lead{margin:22px 0 0;font-size:15px;line-height:1.85;color:#7d7466;font-weight:400}
+.rule{height:1px;background:#eae3d3;margin:44px 0 6px}
+.field{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;padding:20px 0;border-bottom:1px solid #f0eadb}
+.field .no{font-size:10.5px;letter-spacing:.22em;color:#c2b79e;text-transform:uppercase}
+.field label{white-space:nowrap;font-size:14.5px;font-weight:600;display:block;margin-top:3px}
+.field label small{display:block;font-weight:400;color:#bcb096;font-size:12px;margin-top:2px}
+input,select{width:100%;padding:10px 2px;font-size:16.5px;font-family:inherit;color:#2b2721;background:transparent;border:0;border-bottom:1px solid #ddd2ba;border-radius:0;outline:none}
+input:focus,select:focus{border-bottom-color:#33302a}
+.row{display:flex;gap:22px}.row button{padding:8px 1px;font-size:15.5px;font-family:inherit;font-weight:500;color:#bcb096;background:none;border:0;border-bottom:1.5px solid transparent;cursor:pointer;transition:color .4s,border-color .4s}
+.row button.on{color:#2b2721;font-weight:700;border-bottom-color:#33302a}
+#go{width:100%;margin-top:44px;padding:19px;font-size:15px;font-weight:600;letter-spacing:.14em;font-family:inherit;background:#33302a;color:#fdfcf8;border:0;border-radius:999px;cursor:pointer;transition:opacity .4s}
+#go:hover{opacity:.85}
+#result{display:none;padding-top:56px;animation:fade 1.1s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.swatch{height:230px;border-radius:18px;margin-bottom:30px;transition:background 1s;display:flex;align-items:flex-end;justify-content:center;gap:34px;padding-bottom:26px}
+.char{text-align:center;opacity:.45;transition:.5s}.char.me{opacity:1;transform:translateY(-6px)}
+.char .cap{font-size:12px;font-weight:700;color:#7d7466;margin-top:8px}
+.rlabel{font-size:11px;letter-spacing:.32em;color:#b0a58e;text-transform:uppercase}
+.rtype{font-size:46px;font-weight:300;letter-spacing:-.02em;margin:12px 0 4px}.rtype b{font-weight:700}
+.rnick{font-size:15px;color:#7d7466}
+.spec{margin:34px 0 0;border-top:1px solid #eae3d3}
+.spec div{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid #f0eadb;font-size:14.5px}
+.spec dt{color:#b0a58e}.spec dd{margin:0;line-height:1.7}
+#kakao{display:block;text-align:center;margin-top:38px;padding:18px;border:1px solid #33302a;border-radius:999px;color:#33302a;font-weight:600;font-size:15px;letter-spacing:.06em;text-decoration:none;transition:.4s}
+#kakao:hover{background:#33302a;color:#fdfcf8}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid #eae3d3;font-size:12px;line-height:1.8;color:#bcb096}
+</style></head><body><main>
+<header><div class="logo">사주타입</div><div class="en">Saju Type Finder</div></header>
+<section class="hero">
+<div class="eyebrow">No.01 — Find Your Type</div>
+<h1>태어난 날의 글자 하나로<br><b>나의 타입</b>을 찾습니다.</h1>
+<p class="lead">사주에는 나를 나타내는 글자가 하나 있습니다.<br>생년월일을 입력하면 열 가지 타입 중<br>어디에 속하는지 바로 알려드립니다.</p>
+</section>
+<div class="rule"></div>
+<div class="field"><div><div class="no">Point.01</div><label>성별</label></div>
+<div class="row" id="gender"><button data-v="여" class="on">여자</button><button data-v="남">남자</button></div></div>
+<div class="field"><div><div class="no">Point.02</div><label>생년월일</label></div>
+<input type="date" id="date" min="1930-01-01" max="2035-12-31"></div>
+<div class="field"><div><div class="no">Point.03</div><label>양력 / 음력</label></div>
+<div class="row" id="cal"><button data-v="solar" class="on">양력</button><button data-v="lunar">음력</button><button data-v="leap">음력 윤달</button></div></div>
+<div class="field"><div><div class="no">Point.04</div><label>태어난 시간<small>모르면 비워 두세요</small></label></div>
+<input type="time" id="time"></div>
+<div class="field"><div><div class="no">Point.05</div><label>궁금한 것</label></div>
+<select id="topic"><option>연애</option><option>돈</option><option>일</option><option>성격</option></select></div>
+<button id="go">타입 확인하기</button>
+<section id="result">
+<div class="swatch" id="swatch">
+<div class="char" id="charF"><svg width="92" height="118" viewBox="0 0 92 118"><circle cx="46" cy="30" r="24" fill="#ffe3d3"/><path d="M22 30a24 24 0 0 1 48 0l4 26h-9l-3-18H30l-3 18h-9z" fill="#5a4632"/><circle cx="37" cy="32" r="2.6" fill="#33302a"/><circle cx="55" cy="32" r="2.6" fill="#33302a"/><path d="M40 42q6 5 12 0" stroke="#33302a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path class="cloth" d="M28 118l6-42q12-8 24 0l6 42z" fill="#fff"/></svg><div class="cap" id="capF">여자</div></div>
+<div class="char" id="charM"><svg width="92" height="118" viewBox="0 0 92 118"><circle cx="46" cy="30" r="24" fill="#ffe3d3"/><path d="M22 28a24 24 0 0 1 48 0l-2-8q-22-10-44 0z" fill="#33302a"/><circle cx="37" cy="32" r="2.6" fill="#33302a"/><circle cx="55" cy="32" r="2.6" fill="#33302a"/><path d="M40 42q6 5 12 0" stroke="#33302a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path class="cloth" d="M26 118l4-40q16-10 32 0l4 40z" fill="#fff"/></svg><div class="cap" id="capM">남자</div></div>
+</div>
+<div class="rlabel">Your Type</div>
+<div class="rtype" id="rtype"></div>
+<div class="rnick" id="rnick"></div>
+<dl class="spec">
+<div><dt>상징</dt><dd id="ssym"></dd></div>
+<div><dt>팩폭 한 줄</dt><dd id="sfact"></dd></div>
+<div><dt>궁금한 것</dt><dd id="stopic"></dd></div>
+</dl>
+<a id="kakao" href="http://pf.kakao.com/_fQDDX/chat">카카오채널에서 자세한 리포트 보기</a>
+</section>
+<footer>입력한 정보는 이 페이지 안에서만 계산되며 저장되지 않습니다.<br>밤 11시 이후 출생은 다음 날을 기준으로 계산합니다.<br><br>© 사주타입</footer>
+</main><script>
+const LUNAR={"1930":["1930-01-30",[29,30,30,29,29,30,29,29,30,29,30,30,29],6],"1931":["1931-02-17",[30,30,29,30,29,30,29,29,30,29,30,29],0],"1932":["1932-02-06",[30,30,30,29,30,29,30,29,29,30,29,30],0],"1933":["1933-01-26",[29,30,30,29,30,30,29,30,29,30,29,29,30],5],"1934":["1934-02-14",[29,30,29,30,30,29,30,29,30,30,29,30],0],"1935":["1935-02-04",[29,29,30,29,30,29,30,30,29,30,30,29],0],"1936":["1936-01-24",[30,29,29,30,29,29,30,30,29,30,30,30,29],3],"1937":["1937-02-11",[30,29,29,30,29,29,30,29,30,30,30,29],0],"1938":["1938-01-31",[30,30,29,29,30,29,29,30,29,30,30,29,30],7],"1939":["1939-02-19",[30,30,29,29,30,29,29,30,29,30,29,30],0],"1940":["1940-02-08",[30,30,29,30,29,30,29,29,30,29,30,29],0],"1941":["1941-01-27",[30,30,29,30,30,29,30,29,29,30,29,30,29],6],"1942":["1942-02-15",[30,29,30,30,29,30,29,30,29,30,29,30],0],"1943":["1943-02-05",[29,30,29,30,29,30,30,29,30,29,30,29],0],"1944":["1944-01-25",[30,29,30,29,30,29,30,29,30,30,29,30,30],4],"1945":["1945-02-13",[29,29,30,29,29,30,29,30,30,30,29,30],0],"1946":["1946-02-02",[30,29,29,30,29,29,30,29,30,30,29,30],0],"1947":["1947-01-22",[30,30,29,29,30,29,29,30,29,30,29,30,30],2],"1948":["1948-02-10",[30,29,30,29,30,29,29,30,29,30,29,30],0],"1949":["1949-01-29",[30,29,30,30,29,30,29,29,30,29,30,29,30],7],"1950":["1950-02-17",[29,30,30,29,30,30,29,29,30,29,30,29],0],"1951":["1951-02-06",[30,29,30,30,29,30,29,30,29,30,29,30],0],"1952":["1952-01-27",[29,30,29,30,29,30,29,30,30,29,30,29,30],5],"1953":["1953-02-14",[29,30,29,29,30,30,29,30,30,29,30,29],0],"1954":["1954-02-03",[30,29,30,29,29,30,29,30,30,29,30,30],0],"1955":["1955-01-24",[29,30,29,30,29,29,30,29,30,29,30,30,30],3],"1956":["1956-02-12",[29,30,29,30,29,29,30,29,30,29,30,30],0],"1957":["1957-01-31",[30,29,30,29,30,29,29,30,29,30,29,30,29],8],"1958":["1958-02-18",[30,30,30,29,30,29,29,30,29,30,29,30],0],"1959":["1959-02-08",[29,30,30,29,30,29,30,29,30,29,30,29],0],"1960":["1960-01-28",[30,29,30,29,30,30,29,30,29,30,29,30,29],6],"1961":["1961-02-15",[30,29,30,29,30,29,30,30,29,30,29,30],0],"1962":["1962-02-05",[29,30,29,29,30,29,30,30,29,30,30,29],0],"1963":["1963-01-25",[30,29,30,29,29,30,29,30,29,30,30,30,29],4],"1964":["1964-02-13",[30,29,30,29,29,30,29,30,29,30,30,30],0],"1965":["1965-02-02",[29,30,29,30,29,29,30,29,29,30,30,29],0],"1966":["1966-01-21",[30,30,30,29,30,29,29,30,29,29,30,30,29],3],"1967":["1967-02-09",[30,30,29,30,30,29,29,30,29,30,29,30],0],"1968":["1968-01-30",[29,30,29,30,30,29,30,29,30,29,30,29,30],7],"1969":["1969-02-17",[29,30,29,30,29,30,30,29,30,29,30,29],0],"1970":["1970-02-06",[30,29,29,30,29,30,30,29,30,30,29,30],0],"1971":["1971-01-27",[29,30,29,29,30,29,30,29,30,30,30,29,30],5],"1972":["1972-02-15",[29,30,29,29,30,29,30,29,30,30,29,30],0],"1973":["1973-02-03",[30,29,30,29,29,30,29,29,30,30,29,30],0],"1974":["1974-01-23",[30,30,29,30,29,29,30,29,29,30,30,29,30],4],"1975":["1975-02-11",[30,30,29,30,29,29,30,29,29,30,29,30],0],"1976":["1976-01-31",[30,30,29,30,29,30,29,30,29,29,30,29,30],8],"1977":["1977-02-18",[30,29,30,30,29,30,29,30,29,30,29,29],0],"1978":["1978-02-07",[30,29,30,30,29,30,30,29,30,29,30,29],0],"1979":["1979-01-28",[30,29,29,30,29,30,30,29,30,30,29,30,29],6],"1980":["1980-02-16",[30,29,29,30,29,30,29,30,30,29,30,30],0],"1981":["1981-02-05",[29,30,29,29,30,29,29,30,30,29,30,30],0],"1982":["1982-01-25",[30,29,30,29,29,30,29,29,30,29,30,30,30],4],"1983":["1983-02-13",[30,29,30,29,29,30,29,29,30,29,30,30],0],"1984":["1984-02-02",[30,29,30,30,29,29,30,29,29,30,29,30,30],10],"1985":["1985-02-20",[29,30,30,29,30,29,30,29,29,30,29,30],0],"1986":["1986-02-09",[29,30,30,29,30,30,29,30,29,30,29,29],0],"1987":["1987-01-29",[30,29,30,29,30,30,29,30,30,29,30,29,29],6],"1988":["1988-02-17",[30,29,30,29,30,29,30,30,29,30,30,29],0],"1989":["1989-02-06",[30,29,29,30,29,30,29,30,29,30,30,30],0],"1990":["1990-01-27",[29,30,29,29,30,29,29,30,29,30,30,30,30],5],"1991":["1991-02-15",[29,30,29,29,30,29,29,30,29,30,30,30],0],"1992":["1992-02-04",[29,30,30,29,29,30,29,29,30,29,30,30],0],"1993":["1993-01-23",[29,30,30,29,30,29,30,29,29,30,29,30,29],3],"1994":["1994-02-10",[30,30,30,29,30,29,30,29,29,30,29,30],0],"1995":["1995-01-31",[29,30,30,29,30,29,30,30,29,29,30,29,30],8],"1996":["1996-02-19",[29,30,29,30,30,29,30,29,30,30,29,29],0],"1997":["1997-02-07",[30,29,30,29,30,29,30,30,29,30,30,29],0],"1998":["1998-01-28",[30,29,29,30,29,29,30,30,29,30,30,29,30],5],"1999":["1999-02-16",[30,29,29,30,29,29,30,29,30,30,30,29],0],"2000":["2000-02-05",[30,30,29,29,30,29,29,30,29,30,30,29],0],"2001":["2001-01-24",[30,30,29,30,29,30,29,29,30,29,30,29,30],4],"2002":["2002-02-12",[30,30,29,30,29,30,29,29,30,29,30,29],0],"2003":["2003-02-01",[30,30,29,30,30,29,30,29,29,30,29,30],0],"2004":["2004-01-22",[29,30,29,30,30,29,30,29,30,29,30,29,30],2],"2005":["2005-02-09",[29,30,29,30,29,30,30,29,30,29,30,29],0],"2006":["2006-01-29",[30,29,30,29,30,29,30,29,30,30,29,30,30],7],"2007":["2007-02-18",[29,29,30,29,29,30,29,30,30,30,29,30],0],"2008":["2008-02-07",[30,29,29,30,29,29,30,29,30,30,29,30],0],"2009":["2009-01-26",[30,30,29,29,30,29,29,30,29,30,29,30,30],5],"2010":["2010-02-14",[30,29,30,29,30,29,29,30,29,30,29,30],0],"2011":["2011-02-03",[30,29,30,30,29,30,29,29,30,29,30,29],0],"2012":["2012-01-23",[30,29,30,30,29,30,29,30,29,30,29,30,29],4],"2013":["2013-02-10",[30,29,30,29,30,30,29,30,29,30,29,30],0],"2014":["2014-01-31",[29,30,29,30,29,30,29,30,30,29,30,29,30],9],"2015":["2015-02-19",[29,30,29,29,30,29,30,30,30,29,30,29],0],"2016":["2016-02-08",[30,29,30,29,29,30,29,30,30,29,30,30],0],"2017":["2017-01-28",[29,30,29,30,29,29,30,29,30,29,30,30,30],6],"2018":["2018-02-16",[29,30,29,30,29,29,30,29,30,29,30,30],0],"2019":["2019-02-05",[30,29,30,29,30,29,29,30,29,29,30,30],0],"2020":["2020-01-25",[29,30,30,30,29,30,29,29,30,29,30,29,30],4],"2021":["2021-02-12",[29,30,30,29,30,29,30,29,30,29,30,29],0],"2022":["2022-02-01",[30,29,30,29,30,30,29,30,29,30,29,30],0],"2023":["2023-01-22",[29,30,29,29,30,30,29,30,30,29,30,29,30],2],"2024":["2024-02-10",[29,30,29,29,30,29,30,30,29,30,30,29],0],"2025":["2025-01-29",[30,29,30,29,29,30,29,30,29,30,30,30,29],6],"2026":["2026-02-17",[30,29,30,29,29,30,29,29,30,30,30,29],0],"2027":["2027-02-06",[30,30,29,30,29,29,30,29,29,30,30,29],0],"2028":["2028-01-26",[30,30,30,29,30,29,29,30,29,29,30,30,29],5],"2029":["2029-02-13",[30,30,29,30,29,30,29,30,29,29,30,30],0],"2030":["2030-02-03",[29,30,29,30,30,29,30,29,30,29,30,29],0],"2031":["2031-01-23",[29,30,30,29,30,29,30,30,29,30,29,30,29],3],"2032":["2032-02-11",[30,29,29,30,29,30,30,29,30,30,29,30],0],"2033":["2033-01-31",[29,30,29,29,30,29,30,29,30,30,30,29,30],11],"2034":["2034-02-19",[29,30,29,29,30,29,30,29,30,30,29,30],0],"2035":["2035-02-08",[30,29,30,29,29,30,29,29,30,30,29,30],0]};
+const STEMS=["갑목","을목","병화","정화","무토","기토","경금","신금","임수","계수"];
+const NICK={"갑목":"큰 나무","을목":"덩굴","병화":"태양","정화":"촛불","무토":"산","기토":"논밭","경금":"원석","신금":"보석","임수":"바다","계수":"이슬"};
+const COLOR={"갑목":"#dcecc9","을목":"#e8f3d5","병화":"#ffdcc9","정화":"#ffeec9","무토":"#ecdfca","기토":"#f4ead2","경금":"#e4e6ea","신금":"#efe6f6","임수":"#d3e2f6","계수":"#e0f0fa"};
+const FACT={"갑목":"한번 정하면 끝까지 가는데, 그 고집 때문에 본인만 손해 보는 날이 많죠.","을목":"다 맞춰주는 것 같지만 속으로는 이미 계산 다 끝나 있어요.","병화":"좋아하면 티가 다 나서, 숨기는 연애는 체질에 안 맞아요.","정화":"조용해 보여도 한번 마음 주면 오래 가요. 대신 서운함도 오래 가요.","무토":"급할 게 없어 보여도, 정작 본인 일은 제일 뒤로 미루죠.","기토":"남 챙기는 건 프로인데 정작 본인 밥은 대충 때우죠.","경금":"말이 직설적이라 상처 주고도 본인은 몰라요. 악의는 없어요.","신금":"자존심이 세서 먼저 연락하는 건 지는 거라고 생각하죠.","임수":"속을 안 보여줘서 상대는 답답한데, 본인은 그게 편하죠.","계수":"괜찮다고 말하지만 사실 하나도 안 괜찮은 날이 많죠."};
+let gender="여",cal="solar";
+for(const id of ["gender","cal"])document.querySelectorAll("#"+id+" button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#"+id+" button").forEach(x=>x.classList.remove("on"));b.classList.add("on");if(id==="gender")gender=b.dataset.v;else cal=b.dataset.v;});
+document.getElementById("go").onclick=()=>{
+ const v=document.getElementById("date").value; if(!v){alert("생년월일을 입력해 주세요");return;}
+ let [y,m,d]=v.split("-").map(Number); let date;
+ if(cal==="solar"){date=new Date(Date.UTC(y,m-1,d));}
+ else{const info=LUNAR[y]; if(!info){alert("지원 범위 밖입니다");return;}
+  const [start,lens,leap]=info; let offset=d-1; let idx=0;
+  for(let month=1;month<=12;month++){ if(month===m&&cal!=="leap")break;
+    offset+=lens[idx++]; if(leap===month){ if(month===m&&cal==="leap")break; offset+=lens[idx++]; } }
+  const s=start.split("-").map(Number); date=new Date(Date.UTC(s[0],s[1]-1,s[2]+offset));}
+ const t=document.getElementById("time").value; if(t&&Number(t.split(":")[0])>=23)date.setUTCDate(date.getUTCDate()+1);
+ const diff=Math.round((date-Date.UTC(2024,0,1))/86400000);
+ const stem=STEMS[((diff%10)+10)%10];
+ document.getElementById("swatch").style.background=COLOR[stem];
+ document.querySelectorAll(".cloth").forEach(c=>c.setAttribute("fill",COLOR[stem]));
+ document.getElementById("charF").classList.toggle("me",gender==="여");
+ document.getElementById("charM").classList.toggle("me",gender==="남");
+ document.getElementById("capF").textContent=stem+" 여자";
+ document.getElementById("capM").textContent=stem+" 남자";
+ document.getElementById("rtype").innerHTML="<b>"+stem+"</b> 사주";
+ document.getElementById("rnick").textContent=NICK[stem]+" 타입 · "+gender+"자";
+ document.getElementById("ssym").textContent=NICK[stem];
+ document.getElementById("sfact").textContent=FACT[stem];
+ document.getElementById("stopic").textContent=document.getElementById("topic").value+" — 자세한 풀이는 리포트에서 다룹니다";
+ const r=document.getElementById("result"); r.style.display="block";
+ r.scrollIntoView({behavior:"smooth"});
+};
+</script></body></html>
