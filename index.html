@@ -38,6 +38,19 @@ input:focus,select:focus{border-bottom-color:#33302a}
 #kakao{display:block;text-align:center;margin-top:38px;padding:18px;border:1px solid #33302a;border-radius:999px;color:#33302a;font-weight:600;font-size:15px;letter-spacing:.06em;text-decoration:none;transition:.4s}
 #kakao:hover{background:#33302a;color:#fdfcf8}
 footer{margin-top:56px;padding-top:20px;border-top:1px solid #eae3d3;font-size:12px;line-height:1.8;color:#bcb096}
+
+.rcard{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:4/5;max-width:560px;margin:0 auto 28px;background:#fff;border:1px solid #eae3d3;box-shadow:0 16px 40px rgba(51,48,42,.12);overflow:hidden;text-align:left}
+.rcard .rimg{height:100%}
+.rcard .rimg img{width:100%;height:100%;object-fit:cover;display:block}
+.rcard .rinfo{padding:28px 24px;display:flex;flex-direction:column;gap:14px}
+.rcard .rinfo .rlabel{margin:0}
+.rcard .rinfo .rtype{font-size:34px}
+.rcard .rinfo dl{margin:0}
+.rcard .rinfo dl div{padding:10px 0;border-top:1px solid #f0ead9}
+.rcard .rinfo dt{font-size:11px;letter-spacing:.18em;color:#9a958a;margin-bottom:4px}
+.rcard .rinfo dd{margin:0;font-size:14px;line-height:1.6}
+.chip{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.08)}
+@media(max-width:520px){.rcard{grid-template-columns:1fr 1fr}.rcard .rinfo{padding:18px 16px;gap:10px}.rcard .rinfo .rtype{font-size:26px}}
 </style></head><body><main>
 <header><div class="logo">사주타입</div><div class="en">Saju Type Finder</div></header>
 <section class="hero">
@@ -58,18 +71,20 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid #eae3d3;font-size:1
 <select id="topic"><option>연애</option><option>돈</option><option>일</option><option>성격</option></select></div>
 <button id="go">타입 확인하기</button>
 <section id="result">
-<div class="swatch" id="swatch">
-<div class="char" id="charF"><img alt=""><div class="cap" id="capF">여자</div></div>
-<div class="char" id="charM"><img alt=""><div class="cap" id="capM">남자</div></div>
-</div>
+<div class="rcard">
+<div class="rimg"><img id="rimg" alt=""></div>
+<div class="rinfo">
 <div class="rlabel">Your Type</div>
 <div class="rtype" id="rtype"></div>
 <div class="rnick" id="rnick"></div>
-<dl class="spec">
+<dl>
 <div><dt>상징</dt><dd id="ssym"></dd></div>
 <div><dt>팩폭 한 줄</dt><dd id="sfact"></dd></div>
+<div><dt>상징색</dt><dd id="scolor"></dd></div>
 <div><dt>궁금한 것</dt><dd id="stopic"></dd></div>
 </dl>
+</div>
+</div>
 <button id="dl" style="display:block;margin:0 auto 14px;background:none;border:1px solid #33302a;border-radius:999px;padding:12px 28px;font:inherit;font-size:14px;letter-spacing:.08em;cursor:pointer">캐릭터 소장하기</button>
 <a id="kakao" href="http://pf.kakao.com/_fQDDX/chat">카카오채널에서 자세한 리포트 보기</a>
 </section>
@@ -81,6 +96,7 @@ const STEMS=["갑목","을목","병화","정화","무토","기토","경금","신
 const NICK={"갑목":"큰 나무","을목":"덩굴","병화":"태양","정화":"촛불","무토":"산","기토":"논밭","경금":"원석","신금":"보석","임수":"바다","계수":"이슬"};
 const COLOR={"갑목":"#dcecc9","을목":"#e8f3d5","병화":"#ffdcc9","정화":"#ffeec9","무토":"#ecdfca","기토":"#f4ead2","경금":"#e4e6ea","신금":"#efe6f6","임수":"#d3e2f6","계수":"#e0f0fa"};
 const FRAME={"갑목":"#4E7A4E","을목":"#9CC184","병화":"#F0A868","정화":"#E9B949","무토":"#9A7B5F","기토":"#C9B18C","경금":"#8E939B","신금":"#B79FE0","임수":"#5B84C4","계수":"#8FC3E8"};
+const COLORNAME={"갑목":"딥그린","을목":"연녹","병화":"살구 오렌지","정화":"황금 노랑","무토":"갈색","기토":"베이지","경금":"은회색","신금":"연보라","임수":"딥블루","계수":"하늘색"};
 const FACT={"갑목":"한번 정하면 끝까지 가는데, 그 고집 때문에 본인만 손해 보는 날이 많죠.","을목":"다 맞춰주는 것 같지만 속으로는 이미 계산 다 끝나 있어요.","병화":"좋아하면 티가 다 나서, 숨기는 연애는 체질에 안 맞아요.","정화":"조용해 보여도 한번 마음 주면 오래 가요. 대신 서운함도 오래 가요.","무토":"급할 게 없어 보여도, 정작 본인 일은 제일 뒤로 미루죠.","기토":"남 챙기는 건 프로인데 정작 본인 밥은 대충 때우죠.","경금":"말이 직설적이라 상처 주고도 본인은 몰라요. 악의는 없어요.","신금":"자존심이 세서 먼저 연락하는 건 지는 거라고 생각하죠.","임수":"속을 안 보여줘서 상대는 답답한데, 본인은 그게 편하죠.","계수":"괜찮다고 말하지만 사실 하나도 안 괜찮은 날이 많죠."};
 let gender="여",cal="solar";
 for(const id of ["gender","cal"])document.querySelectorAll("#"+id+" button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#"+id+" button").forEach(x=>x.classList.remove("on"));b.classList.add("on");if(id==="gender")gender=b.dataset.v;else cal=b.dataset.v;});
@@ -97,13 +113,13 @@ document.getElementById("go").onclick=()=>{
  const diff=Math.round((date-Date.UTC(2024,0,1))/86400000);
  const stem=STEMS[((diff%10)+10)%10];
  document.getElementById("swatch").style.background=COLOR[stem];
- document.querySelector("#charF img").src=CHARS[stem+"_f"];document.querySelector("#charM img").src=CHARS[stem+"_m"];document.querySelectorAll(".char img").forEach(i=>i.style.borderColor=FRAME[stem]);
+ document.getElementById("rimg").src=CHARS[stem+"_"+(gender==="여"?"f":"m")];document.getElementById("scolor").innerHTML='<span class="chip" style="background:'+FRAME[stem]+'"></span>'+COLORNAME[stem];
 const dl=document.getElementById("dl");dl.textContent=stem+" "+(gender==="여"?"여자":"남자")+" 캐릭터 소장하기";
 dl.onclick=()=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=img.width;c.height=img.height;c.getContext("2d").drawImage(img,0,0);const a=document.createElement("a");a.download="사주타입_"+stem+"_"+(gender==="여"?"여자":"남자")+".png";a.href=c.toDataURL("image/png");a.click();};img.src=CHARS[stem+"_"+(gender==="여"?"f":"m")];};
- document.getElementById("charF").classList.toggle("me",gender==="여");
- document.getElementById("charM").classList.toggle("me",gender==="남");
- document.getElementById("capF").textContent=stem+" 여자";
- document.getElementById("capM").textContent=stem+" 남자";
+ 
+ 
+ 
+ 
  document.getElementById("rtype").innerHTML="<b>"+stem+"</b> 사주";
  document.getElementById("rnick").textContent=NICK[stem]+" 타입 · "+gender+"자";
  document.getElementById("ssym").textContent=NICK[stem];
