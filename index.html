@@ -113,7 +113,7 @@ document.getElementById("go").onclick=()=>{
  const t=document.getElementById("time").value; if(t&&Number(t.split(":")[0])>=23)date.setUTCDate(date.getUTCDate()+1);
  const diff=Math.round((date-Date.UTC(2024,0,1))/86400000);
  const stem=STEMS[((diff%10)+10)%10];
- document.getElementById("swatch").style.background=COLOR[stem];
+ 
  document.getElementById("rimg").src=CHARS[stem+"_"+(gender==="여"?"f":"m")];document.getElementById("scolor").innerHTML='<span class="chip" style="background:'+FRAME[stem]+'"></span>'+COLORNAME[stem];
 const dl=document.getElementById("dl");dl.textContent=stem+" "+(gender==="여"?"여자":"남자")+" 캐릭터 소장하기";
 dl.onclick=()=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=img.width;c.height=img.height;c.getContext("2d").drawImage(img,0,0);const a=document.createElement("a");a.download="사주타입_"+stem+"_"+(gender==="여"?"여자":"남자")+".png";a.href=c.toDataURL("image/png");a.click();};img.src=CHARS[stem+"_"+(gender==="여"?"f":"m")];};
