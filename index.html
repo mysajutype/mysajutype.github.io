@@ -71,20 +71,19 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid #eae3d3;font-size:1
 <select id="topic"><option>연애</option><option>돈</option><option>일</option><option>성격</option></select></div>
 <button id="go">타입 확인하기</button>
 <section id="result">
-<div class="rcard">
-<div class="rimg"><img id="rimg" alt=""></div>
-<div class="rinfo">
+<div class="swatch" id="swatch">
+<div class="char" id="charF"><img alt=""><div class="cap" id="capF">여자</div></div>
+<div class="char" id="charM"><img alt=""><div class="cap" id="capM">남자</div></div>
+</div>
 <div class="rlabel">Your Type</div>
 <div class="rtype" id="rtype"></div>
 <div class="rnick" id="rnick"></div>
-<dl>
+<dl class="spec">
 <div><dt>상징</dt><dd id="ssym"></dd></div>
 <div><dt>팩폭 한 줄</dt><dd id="sfact"></dd></div>
 <div><dt>상징색</dt><dd id="scolor"></dd></div>
 <div><dt>궁금한 것</dt><dd id="stopic"></dd></div>
 </dl>
-</div>
-</div>
 <button id="dl" style="display:block;margin:0 auto 14px;background:none;border:1px solid #33302a;border-radius:999px;padding:12px 28px;font:inherit;font-size:14px;letter-spacing:.08em;cursor:pointer">프로필 소장하기</button>
 <a id="kakao" href="http://pf.kakao.com/_fQDDX/chat">카카오채널에서 자세한 리포트 보기</a>
 <p style="text-align:center;font-size:13px;color:#9a958a;margin-top:18px;line-height:1.9">인스타그램 <a href="https://www.instagram.com/mysajutype" style="color:#33302a">@mysajutype</a><br>카카오톡 채널 검색 <span style="color:#33302a">mysajutype</span></p>
@@ -114,7 +113,7 @@ document.getElementById("go").onclick=()=>{
  const diff=Math.round((date-Date.UTC(2024,0,1))/86400000);
  const stem=STEMS[((diff%10)+10)%10];
  
- document.getElementById("rimg").src=CHARS[stem+"_"+(gender==="여"?"f":"m")];document.getElementById("scolor").innerHTML='<span class="chip" style="background:'+FRAME[stem]+'"></span>'+COLORNAME[stem];
+ document.querySelector("#charF img").src=CHARS[stem+"_f"];document.querySelector("#charM img").src=CHARS[stem+"_m"];document.getElementById("swatch").style.background=COLOR[stem];document.getElementById("charF").style.opacity=gender==="여"?1:.45;document.getElementById("charM").style.opacity=gender==="남"?1:.45;document.getElementById("capF").textContent=stem+" 여자";document.getElementById("capM").textContent=stem+" 남자";document.getElementById("scolor").innerHTML='<span class="chip" style="background:'+FRAME[stem]+'"></span>'+COLORNAME[stem];
 const dl=document.getElementById("dl");dl.textContent=stem+" "+(gender==="여"?"여자":"남자")+" 프로필 소장하기";
 dl.onclick=()=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=1320;c.height=1280;const x=c.getContext("2d");x.fillStyle="#fdfcf8";x.fillRect(0,0,1320,1280);x.drawImage(img,0,0,720,1280);x.fillStyle="#33302a";x.font="28px sans-serif";x.fillStyle="#9a958a";x.fillText("YOUR TYPE",770,110);x.fillStyle="#33302a";x.font="bold 76px sans-serif";x.fillText(stem+" 사주",770,205);x.font="36px sans-serif";x.fillStyle="#78736a";x.fillText(NICK[stem]+" 타입 · "+gender,770,270);let y=370;const rows=[["상징",NICK[stem]],["팩폭 한 줄",FACT[stem]],["상징색",COLORNAME[stem]],["궁금한 것",document.getElementById("topic").value+" — 자세한 풀이는 리포트에서"]];for(const [k,v] of rows){x.strokeStyle="#f0ead9";x.beginPath();x.moveTo(770,y-35);x.lineTo(1270,y-35);x.stroke();x.font="24px sans-serif";x.fillStyle="#9a958a";x.fillText(k,770,y);x.font="32px sans-serif";x.fillStyle="#33302a";let line="",yy=y+48;for(const ch of v){if(x.measureText(line+ch).width>480){x.fillText(line,770,yy);yy+=44;line=ch;}else line+=ch;}x.fillText(line,770,yy);y=yy+95;}x.font="26px sans-serif";x.fillStyle="#9a958a";x.fillText("@mysajutype",770,1210);const a=document.createElement("a");a.download="사주타입_"+stem+"_"+gender+".png";a.href=c.toDataURL("image/png");a.click();};img.src=CHARS[stem+"_"+(gender==="여"?"f":"m")];};
  
